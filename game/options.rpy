@@ -234,6 +234,13 @@ init python:
         if not texto:
             return texto
 
+        # Traducir ANTES de formatear. Los títulos y las opciones de los menús
+        # llegan aquí con el texto original (sin traducir): si se les agrega el
+        # punto final antes de que Ren'Py busque su traducción, la clave del tl
+        # ya no coincide y se quedan en español. Sin idioma activo (español) no
+        # cambia nada, y los diálogos ya llegan traducidos.
+        texto = renpy.translate_string(texto)
+
         # Forzar la primera letra en mayúscula (manejando ¿ y ¡)
         if len(texto) > 1 and texto[0] in ("¿", "¡"):
             # Si empieza con signo, dejamos el signo igual y hacemos mayúscula la letra que le sigue

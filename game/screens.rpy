@@ -20,6 +20,15 @@ init python:
             return None
 
         rv = [(i, renpy.translate_string("{#language name and font}", i)) for i in languages ]
+
+        # Se ignoran las carpetas de tl que no definen el nombre del idioma
+        # ("{#language name and font}"), p. ej. una carpeta "tl" de más dentro de
+        # game/tl: sin esto salen como un "Español" repetido en el selector.
+        rv = [a for a in rv if a[1] != "{#language name and font}"]
+
+        if not rv:
+            return None
+
         rv.sort(key=lambda a : renpy.filter_text_tags(a[1], allow=[]).lower())
 
         rv.insert(0, (None, "Español"))
